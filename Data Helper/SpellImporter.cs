@@ -4,7 +4,6 @@ using System.Text.Json;
 using api.Models.Request;
 
 using CsvHelper;
-using CsvHelper.Configuration;
 
 namespace Data_Helper;
 
@@ -137,13 +136,13 @@ public static class SpellImporter
     public static async Task<IEnumerable<CsvSpell>> ImportSpellFromCsv(string filepath)
     {
         await ReformatNullInFile(filepath);
-        var csvConfig = new CsvConfiguration(CultureInfo.CurrentCulture)
+        var csvConfig = new CsvReaderOptions
         {
-            PrepareHeaderForMatch = args => ReformatHeader(args.Header),
-
+            FormatProvider      = CultureInfo.CurrentCulture,
+            NormalizeHeaderName = ReformatHeader,
         };
         using var streamReader = File.OpenText(filepath);
-        using var csvReader    = new CsvReader(streamReader, csvConfig);
+        using var csvReader    = CsvReader.Create(streamReader, csvConfig);
 
         var spells = csvReader.GetRecords<CsvSpell>()
                               .ToList();
