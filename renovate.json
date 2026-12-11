@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>bjschafer/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Framework-coupled dependencies stay below 11: they move with TargetFramework (net10.0) and get lifted together, deliberately. .NET 10 is LTS, supported to November 2028; 11 is STS.",
+      "matchPackageNames": [
+        "dotnet",
+        "mcr.microsoft.com/dotnet/**",
+        "Microsoft.AspNetCore.*",
+        "Microsoft.EntityFrameworkCore*",
+        "Microsoft.Extensions.*",
+        "Npgsql.EntityFrameworkCore.PostgreSQL"
+      ],
+      "allowedVersions": "<11"
+    }
+  ]
+}
