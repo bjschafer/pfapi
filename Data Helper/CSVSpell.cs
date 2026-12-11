@@ -1,8 +1,9 @@
-using CsvHelper.Configuration.Attributes;
+using CsvHelper;
 
 namespace Data_Helper;
 
-public class CsvSpell
+[CsvRecord]
+public partial class CsvSpell
 {
     public string  Name                 { get; set; } // Acid Arrow
     public string  School               { get; set; } // conjuration
@@ -46,7 +47,7 @@ public class CsvSpell
     public int?    Magus                { get; set; } // NULL
     public int?    Adept                { get; set; } // NULL
     public string? Deity                { get; set; } // NULL
-    [Name("sla_level")]
+    [CsvColumn("sla_level")]
     public int? SLALevel { get;              set; } // 2
     public string? Domain             { get; set; } // Fire (2), Scalykind (3)
     public string  ShortDescription   { get; set; } // Ranged touch attack
